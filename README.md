@@ -1,8 +1,7 @@
-# 企业级 AI Agent 服务
 
 ## 项目简介
 
-本项目是一个面向生产环境的企业级 AI Agent 基础骨架，采用 **FastAPI** 提供 HTTP API，在 `app/core` 中预留 **Agent 编排**（ReAct、规划、反思）、**RAG**（检索、重排、生成）、**记忆系统**（短/长期）、**工具与意图识别** 等扩展点；在 `app/infrastructure` 中对接 **LLM 路由与熔断**、**Milvus**、**Redis**、**PostgreSQL** 与 **链路追踪**；在 `app/etl` 中承载文档解析、分块与入库流水线。
+本项目是一个 AI Agent 基础骨架，采用 **FastAPI** 提供 HTTP API，在 `app/core` 中预留 **Agent 编排**（ReAct、规划、反思）、**RAG**（检索、重排、生成）、**记忆系统**（短/长期）、**工具与意图识别** 等扩展点；在 `app/infrastructure` 中对接 **LLM 路由与熔断**、**Milvus**、**Redis**、**PostgreSQL** 与 **链路追踪**；在 `app/etl` 中承载文档解析、分块与入库流水线。
 
 当前仓库为**可运行的最小骨架**：`main.py` 挂载健康检查与占位对话/文档接口，业务逻辑可在对应模块中逐步实现。
 
@@ -66,7 +65,6 @@ docker compose up -d --build
 
 Compose 包含 **app、postgres、redis、milvus**，以及 Milvus 官方 Standalone 模式所需的 **etcd、minio**（向量与元数据存储依赖，非业务微服务）。应用默认映射 `8000` 端口。
 
-首次启动 Milvus 可能需要数十秒就绪；若应用启动过快导致连不上 Milvus，可在生产环境中为 app 增加重试或 `depends_on` 健康检查策略。
 
 ## 目录结构说明
 
@@ -87,7 +85,3 @@ project-python/
 ├── .env.example
 └── README.md
 ```
-
-## 许可证
-
-MIT（可按团队需要修改）。
